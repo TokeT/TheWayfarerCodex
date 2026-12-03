@@ -41,14 +41,24 @@ export default function Home() {
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 
-  /* ============ HERO ============ */
+  /* ============ HERO ============
+     Four-layer background, top → bottom:
+       1. Center vignette (dark) — keeps title readable over light photo areas
+       2. Wine warmth from bottom
+       3. Midnight tint across the whole band
+       4. The photo itself
+  */
   .hero {
     position: relative;
     min-height: 92vh;
     background:
-      radial-gradient(ellipse at 50% 45%, rgba(184, 146, 74, 0.10) 0%, transparent 55%),
-      radial-gradient(ellipse at 50% 100%, rgba(107, 31, 45, 0.28) 0%, transparent 60%),
-      linear-gradient(180deg, var(--midnight) 0%, var(--midnight-2) 100%);
+      radial-gradient(ellipse at 50% 50%, rgba(10,6,16,0.70) 0%, rgba(10,6,16,0.45) 40%, transparent 75%),
+      radial-gradient(ellipse at 50% 100%, rgba(107,31,45,0.40) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(14,10,20,0.55) 0%, rgba(26,20,40,0.55) 100%),
+      url("/hero.jpg");
+    background-size: cover, cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,16 +66,6 @@ export default function Home() {
     color: var(--vellum);
     padding: 6rem 2rem 9rem;
     overflow: hidden;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 15% 30%, rgba(255,255,255,0.04) 0%, transparent 35%),
-      radial-gradient(circle at 85% 70%, rgba(255,255,255,0.03) 0%, transparent 35%),
-      radial-gradient(circle at 75% 20%, rgba(184,146,74,0.05) 0%, transparent 30%);
-    pointer-events: none;
   }
   .hero-content {
     position: relative;
@@ -79,22 +79,24 @@ export default function Home() {
     line-height: 1;
     color: var(--vellum);
     margin-bottom: 1.25rem;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.6);
   }
   .hero-tagline-rule { width: 60px; height: 1px; background: var(--brass); opacity: 0.6; margin: 0 auto 2rem; }
   .hero-intro {
     font-family: var(--serif-body);
     font-size: clamp(1rem, 1.4vw, 1.125rem);
     color: var(--vellum);
-    opacity: 0.7;
+    opacity: 0.85;
     max-width: 32rem;
     margin: 0 auto;
     line-height: 1.7;
+    text-shadow: 0 1px 15px rgba(0,0,0,0.6);
   }
   .hero-cta {
     margin-top: 2.5rem;
     display: inline-block;
     padding: 0.9rem 2.25rem;
-    background: transparent;
+    background: rgba(14, 10, 20, 0.35);
     color: var(--vellum);
     border: 1px solid var(--brass-dim);
     font-family: var(--serif-display);
@@ -103,8 +105,9 @@ export default function Home() {
     text-transform: uppercase;
     text-decoration: none;
     transition: background 0.2s, border-color 0.2s;
+    backdrop-filter: blur(2px);
   }
-  .hero-cta:hover { background: rgba(184, 146, 74, 0.1); border-color: var(--brass); }
+  .hero-cta:hover { background: rgba(184, 146, 74, 0.2); border-color: var(--brass); }
 
   .hero-tear {
     position: absolute;
